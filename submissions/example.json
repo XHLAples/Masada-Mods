@@ -1,0 +1,15 @@
+{
+  "Id": "FleetNotebook",
+  "Title": "舰队笔记",
+  "Author": "YourGitHubName",
+  "Description": "按快捷键查看舰队笔记。",
+  "Type": "lua",
+  "AppId": "2735530",
+  "Build": "27304004",
+  "Version": "1.0.0",
+  "Download": "https://github.com/YourGitHubName/FleetNotebook/releases/download/v1.0.0/FleetNotebook.zip",
+  "Sha256": "填写原始 ZIP 的 64 位小写 SHA-256",
+  "SourceRepository": "https://github.com/YourGitHubName/FleetNotebook/tree/v1.0.0",
+  "License": "填写许可名称或允许重新打包和分发的声明",
+  "Testing": "请填写入口、依赖、读写和网络行为、联机影响、测试结果及已知问题。"
+}

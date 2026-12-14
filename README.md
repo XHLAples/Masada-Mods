@@ -1,20 +1,24 @@
 # Masada Mods
 
-适用于 Windows 版 Masada Playtest 的五个独立 Mod。本批适配 Steam Build `27304004`，各包可直接下载并手动安装。想用图形界面管理或同步联机版本，可另行下载管理器。[获取 Masada Mod 管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)
+适用于 Windows 版 Masada Playtest，当前覆盖 Steam Build `27304004`。在[仓库清单](仓库清单.md)查看全部 7 个 Mod、作者、用途、下载链接与 SHA-256。欢迎[提交自己的 Mod](CONTRIBUTING.md)。
 
-## 下载
+## 下载与管理
 
-下表 ZIP 与 v1.4.1 对应附件的 SHA-256 一致。手动下载后可用 PowerShell 的 `Get-FileHash` 核对。[本批发行页](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r1)
+[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest) · [查看本批发行](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r2) · [下载 catalog.json](https://github.com/nvbinbin/Masada-Mods/releases/latest/download/catalog.json)
 
-| Mod | ZIP 下载 | SHA-256 |
+1. 使用管理器 1.5.1 或更新版本，打开「在线 Mod」检查更新。新收录的兼容 Mod 会出现在列表中，按需选择安装。
+2. 「周围仓库」和「小队工业」在可选模块区单独安装、启用、更新和卸载。两者含 DLL，首次安装默认停用。退出游戏，确认信任作者和模块来源后再启用。原独立安装器装过相同版本时可选择「接管」。
+3. 离线安装时，把 `catalog.json` 和所需 ZIP 保留原名放在同一目录，选「本地签名包」。管理器会核对清单签名、ZIP 和文件指纹。
+4. 1.5.0 仍可用 [mods.json](https://github.com/nvbinbin/Masada-Mods/releases/latest/download/mods.json) 安装五件套。要查看扩展列表，请在「管理器更新」中升级。
+
+## 两个可选模块
+
+| 模块 | 游戏入口 | 用途 |
 | --- | --- | --- |
-| 主汉化 | [ZH-Hans-1.1.0-b27304004.zip](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/ZH-Hans-1.1.0-b27304004.zip) | `430f97479d08914eba38d3303f3c26cf30925fe948a3f48bcaf95af278da9bdd` |
-| 介绍补全（DescrZH） | [DescrZH-1.1.0-b27304004.zip](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/DescrZH-1.1.0-b27304004.zip) | `019c6ceadfcb6342b59e15a4f29ae4f6d16ed54ba9ae686248c08e6e7116f96d` |
-| 道具与蓝图名称（ItemNamesZH） | [ItemNamesZH-1.1.0-b27304004.zip](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/ItemNamesZH-1.1.0-b27304004.zip) | `ff0863787929cd04479fbbfa46343994bc405d0f723aaa800dea8fe7274a0ba5` |
-| 舰长立绘 | [AnimeCaptains-1.0.0-b27304004.zip](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/AnimeCaptains-1.0.0-b27304004.zip) | `d69ae890b4f44fa45c99d9e95b38da3b28f2037344a574a72fb899be6f6da979` |
-| MasadaTempo | [MasadaTempo-0.1.0-b27304004.zip](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/MasadaTempo-0.1.0-b27304004.zip) | `fad9458647d90cc940486cba4ca78e26057567760929c154222f6d877821f1ce` |
+| 周围仓库 | 选船 → 货舱 → 附近的货物 | 汇总附近货物，搜索并打开来源船的货舱 |
+| 小队工业 | F8 或舰队 → 舰船 → 小队命令 | 选择小队与交付船，批量下达工业任务 |
 
-管理器在线安装前会验证 Mod 清单签名和 ZIP 的 SHA-256。离线安装时，把签名清单和所需 ZIP 保留原名放在同一目录，在「在线 Mod」选择「本地签名包」。[下载 mods.json](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r1/mods.json)
+两者只需本机安装。推荐由管理器安装和启停。手动安装时，先退出游戏并准备匹配的 UE4SS 4.0.0，把 ZIP 内的模块文件夹放入 `Windows\Masada\Binaries\Win64\ue4ss\Mods`，并在模块文件夹内创建空的 `enabled.txt`。保留原有目录和个人数据，遇到同名文件先核对来源。通用 Lua 拖放入口不接收含 DLL 的包。
 
 ## 加入 CN NVCX
 

@@ -1,45 +1,77 @@
 # Masada Mods
 
-适用于 Windows 版 Masada Playtest，当前覆盖 Steam Build `27304004`。在[仓库清单](仓库清单.md)查看全部 7 个 Mod、作者、用途、下载链接与 SHA-256。欢迎[提交自己的 Mod](CONTRIBUTING.md)。
+Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Steam Build `27304004`。
 
-## 下载与管理
+**[浏览并下载 Mod](仓库清单.md)**　·　[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)　·　[全部版本](https://github.com/nvbinbin/Masada-Mods/releases)　·　[投稿指南](CONTRIBUTING.md)
 
-[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest) · [查看本批发行](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r2) · [下载 catalog.json](https://github.com/nvbinbin/Masada-Mods/releases/latest/download/catalog.json)
+## 功能一览
 
-1. 使用管理器 1.5.1 或更新版本，打开「在线 Mod」检查更新。新收录的兼容 Mod 会出现在列表中，按需选择安装。
-2. 「周围仓库」和「小队工业」在可选模块区单独安装、启用、更新和卸载。两者含 DLL，首次安装默认停用。退出游戏，确认信任作者和模块来源后再启用。原独立安装器装过相同版本时可选择「接管」。
-3. 离线安装时，把 `catalog.json` 和所需 ZIP 保留原名放在同一目录，选「本地签名包」。管理器会核对清单签名、ZIP 和文件指纹。
-4. 1.5.0 仍可用 [mods.json](https://github.com/nvbinbin/Masada-Mods/releases/latest/download/mods.json) 安装五件套。要查看扩展列表，请在「管理器更新」中升级。
+| 功能 | 说明 |
+| --- | --- |
+| **简体中文** | 修订界面、教程和提示的译文，补充舰船与组件说明，统一道具和蓝图名称。三部分可分别安装。 |
+| **舰长立绘** | 替换 8 张舰长全身立绘和 8 张头像。 |
+| **货舱查询** | 在「货舱」→「附近的货物」中搜索物品，查看附近哪些己方舰船载有该物品，并直接打开对应货舱。 |
+| **小队工业** | 批量安排制造、研究、研读、回收和造船任务。按 <kbd>F8</kbd> 或从「舰队」→「舰船」→「小队命令」进入。 |
+| **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
-## 两个可选模块
+## 安装与更新
 
-| 模块 | 游戏入口 | 用途 |
-| --- | --- | --- |
-| 周围仓库 | 选船 → 货舱 → 附近的货物 | 汇总附近货物，搜索并打开来源船的货舱 |
-| 小队工业 | F8 或舰队 → 舰船 → 小队命令 | 选择小队与交付船，批量下达工业任务 |
+[Masada Mod 管理器](https://github.com/nvbinbin/Masada-Mod-Manager#readme) 标准版内嵌官方 **UE4SS 4.0.0**，使用脚本和原生模块时无需另行下载。资源包由游戏直接加载。
 
-两者只需本机安装。推荐由管理器安装和启停。手动安装时，先退出游戏并准备匹配的 UE4SS 4.0.0，把 ZIP 内的模块文件夹放入 `Windows\Masada\Binaries\Win64\ue4ss\Mods`，并在模块文件夹内创建空的 `enabled.txt`。保留原有目录和个人数据，遇到同名文件先核对来源。通用 Lua 拖放入口不接收含 DLL 的包。
+1. 退出游戏，运行管理器（v1.5.1 或更高版本），确认游戏目录。
+2. 打开「在线 Mod」，点击「检查 Mod 更新」，选择需要的 Mod 并点击「安装」。
+3. 在「我的 Mod」中调整资源包的开关和优先级，修改后点击「应用更改」。脚本和原生模块首次安装后默认停用，确认来源可信后再单独启用。
 
-## 加入 CN NVCX
+后续在「在线 Mod」中检查更新。资源包可一键更新，原生模块需单独更新。
 
-Build `27304004` 首次同步只需安装并启用**同一批次**的介绍补全（`DescrZH`）和道具与蓝图名称（`ItemNamesZH`），**名称包优先**。手动安装时保留两组的 `_2_P` 和 `_3_P` 原名。用管理器可选「在线 Mod」→「同步服务器」。主汉化、立绘和 Tempo 按需安装。联机校验失败时，先核对双方 Build、双表批次和加载顺序。
+### 加入 CN NVCX
 
-## 手动安装资源包
+打开「在线 Mod」→「同步服务器」。当前只需启用 **介绍补全** 和 **道具与蓝图名称**，其余 Mod 均可选。
 
-1. 退出游戏。在 Steam 库右键 Masada Playtest，选「管理」→「浏览本地文件」。进入 `Windows\Masada\Content\Paks`。
-2. 解压所需资源 ZIP。每包有一组同名的 `.pak`、`.utoc` 和 `.ucas`，三份一起复制到 `Paks`，保留原名。主汉化在游戏语言选「简体中文」。
-3. 停用时，退出游戏，把对应的三个文件一起移出 `Paks`，保留游戏原文件。更新双表时，先移出旧双表，再一并装入同批新文件。
+自行配置时，请使用同一批次的两个资源包，确保「道具与蓝图名称」的优先级高于「介绍补全」。
 
-主汉化、双表和立绘由游戏直接加载，无需 UE4SS。Steam 更新后，若 Build 未适配，请先停用旧包，等对应 Build 发布再安装。
+## 其他安装方式
 
-## 手动安装 Tempo
+<details>
+<summary>使用管理器离线安装</summary>
 
-Tempo 适配 Build `27304004`，需要官方 UE4SS 4.0.0。已有同版运行时时，核对 `dwmapi.dll` 和 `ue4ss\UE4SS.dll` 与官方原件一致即可复用。若发现其他加载器、不完整的运行时或重复的 Tempo 开关，先核对原安装再继续。若 `ue4ss\Mods\mods.txt` 已列出 `MasadaTempo`，先处理旧条目，以下步骤使用 `enabled.txt` 启用脚本。
+1. 从[本版发布页](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r2)下载 `catalog.json` 和需要的 Mod ZIP，保留原文件名，放在同一文件夹内。
+2. 在「在线 Mod」中打开下载源菜单，选择「本地签名包」，再选中 `catalog.json`。管理器校验通过后即可安装。
 
-1. 退出游戏，打开游戏根目录的 `Windows\Masada`。全新安装时，将官方 `UE4SS_v4.0.0.zip` 中的 `dwmapi.dll`、`ue4ss\UE4SS.dll`、`ue4ss\UE4SS-settings.ini` 和 `ue4ss\LICENSE` 按原目录放入 `Binaries\Win64`，再新建空的 `Binaries\Win64\ue4ss\Mods\mods.txt`。官方 ZIP 的 SHA-256 为 `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`。[下载官方 UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)
-2. 解压 Tempo ZIP，把 `Binaries\Win64\ue4ss\Mods\MasadaTempo` 按原目录放入 `Windows\Masada`。已有 `Tempo.ini` 时，先备份并保留本机版本，只在文件缺失时复制 ZIP 内的默认 `Tempo.ini`。在 `MasadaTempo` 目录内新建空的 `enabled.txt`，与 `Tempo.ini` 同层。
-3. 时间开关是 Tempo ZIP 里 `Content\Paks` 下的 `Masada-Windows_MasadaTempo_1_P.pak`，首次安装先将它留在游戏目录外。需要启用时，退出游戏，把它复制到 `Windows\Masada\Content\Paks`。停用时将它移出，保留个人配置和共用的 UE4SS。联机倍速由服务器决定，Tempo 的客户端设置用于加速联机时的画面平滑。
+</details>
 
-## 历史版本
+<details>
+<summary>手动安装资源包（简体中文、介绍、名称和立绘）</summary>
 
-旧发行页及附件保留归档。使用旧管理器的玩家可手动下载本页上方链接的新仓 ZIP，退出旧程序后解压运行。[v1.4.0](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.0) · [v1.4.1](https://github.com/nvbinbin/Masada-Mods/releases/tag/v1.4.1)
+1. 退出游戏。在 Steam 库中右键 Masada Playtest，选择「管理」→「浏览本地文件」，打开 `Windows\Masada\Content\Paks`。
+2. 解压资源包，将同名的 `.pak`、`.utoc` 和 `.ucas` 三个文件一起复制到 `Paks`，保留原名。安装简体中文重校版后，在游戏语言中选择「简体中文」。
+3. 停用时，退出游戏，将该包的三个文件一起移出 `Paks`。更新联机所需的两个包时，先移出两组旧文件，再放入同一批次的新文件，保留文件名中的 `_2_P` 和 `_3_P`。
+
+</details>
+
+<details>
+<summary>手动安装 UE4SS、脚本和原生模块</summary>
+
+退出游戏，打开游戏目录下的 `Windows\Masada`。以下路径均从这里开始。
+
+**准备 UE4SS**
+
+已安装兼容的官方 UE4SS 4.0.0 时，可跳过以下三步。如有其他加载器或同名文件，请先核对并备份，避免覆盖现有配置。
+
+1. 从 [UE4SS 4.0.0 官方发布页](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0)下载 `UE4SS_v4.0.0.zip`。
+2. 将压缩包中的 `dwmapi.dll`、`ue4ss\UE4SS.dll`、`ue4ss\UE4SS-settings.ini` 和 `ue4ss\LICENSE` 按原目录结构复制到 `Binaries\Win64`。
+3. 在 `Binaries\Win64\ue4ss` 下新建 `Mods` 文件夹，在其中创建空文件 `mods.txt`。已有该文件时保留原内容。
+
+官方 ZIP 的 SHA-256 为 `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`。
+
+**周围仓库和小队工业**
+
+将 ZIP 内的 `MasadaCargo` 或 `MasadaSquad` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在对应模块文件夹内新建空文件 `enabled.txt`。这两项含 DLL，不能通过纯 Lua 脚本入口导入。
+
+**MasadaTempo**
+
+1. 将 ZIP 内的 `Binaries\Win64\ue4ss\Mods\MasadaTempo` 文件夹复制到相同路径。已有 `Tempo.ini` 时先备份并保留本机配置。
+2. 在 `Tempo.ini` 所在目录创建空文件 `enabled.txt`。如果 `mods.txt` 中已有 `MasadaTempo` 条目，请先核对原有设置，避免重复启用。
+3. 需要启用时，将 ZIP 内的 `Masada-Windows_MasadaTempo_1_P.pak` 复制到 `Content\Paks`。停用时退出游戏，将该文件移出即可。
+
+</details>

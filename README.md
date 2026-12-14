@@ -15,6 +15,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **自律** | 点击「舰队」→「舰船」→「自律」，分别设置自动加油和紧急避险。零燃料时寻找补给，装甲低于 50% 时尝试返舰维修。近处飞行、远处巡航，完成后尝试恢复原任务。 |
 | **该死的空间站** | 选中舰船，在空间站附近右键，点击「巡航进附近空港」。即使点中其他船，也会寻找右键位置 100 km 内最近的空间站并按原版规则停靠。 |
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
+| **我要进货** | 空间站市场显示自然补货倒计时。点「立即进货」，花 1 点和 1 万信用点，5 游戏秒后到货。每站共享 4 点，每 5 游戏分钟恢复 1 点。支持单机，联机需服务端与所有玩家启用同版。 |
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
 ## 安装与更新
@@ -67,9 +68,9 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 
 官方 ZIP 的 SHA-256 为 `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`。
 
-**周围仓库、小队工业、自律、该死的空间站和舰队任务**
+**周围仓库、小队工业、自律、该死的空间站、舰队任务和我要进货**
 
-将 ZIP 内的 `MasadaCargo`、`MasadaSquad`、`MasadaAutonomy`、`MasadaDamnStation` 或 `MasadaFleet` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在对应模块文件夹内新建空文件 `enabled.txt`。这五项含 DLL，不能通过纯 Lua 脚本入口导入。
+将 ZIP 内的 `MasadaCargo`、`MasadaSquad`、`MasadaAutonomy`、`MasadaDamnStation`、`MasadaFleet` 或 `MasadaRestock` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在对应模块文件夹内新建空文件 `enabled.txt`。这六项含 DLL，不能通过纯 Lua 脚本入口导入。
 
 **MasadaTempo**
 

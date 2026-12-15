@@ -7,7 +7,19 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 > [!WARNING]
 > **建议暂不启用宇宙行商、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
 >
-> [7 份 DLL 报告](#dll-扫描报告) · [29 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+> [7 份 DLL 报告](#dll-扫描报告) · [27 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+
+## [r16 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r16)
+
+### 小队工业 1.0.5
+
+按 <kbd>F8</kbd> 下单，符合条件的空闲船同时各领一份，先交付的船先领下一份。例如下单 100 份中型燃料电池，队内有 10 艘船能开工，首轮备齐 50 个冰矿后，订单显示「未派 90、执行 10」。
+
+- 选「全部舰型」时，只有能做这份配方、船台空闲且能装下材料和成品的船才接单。停靠中、缺舰长或缺燃料的船等条件恢复后再接。
+- 缺料的份数留在「未派」。多艘船共用一个货舱时依次取料，拿齐就开工。取料和等待船台确认时显示「备料」，确认后计入「执行」。
+- 单船取料或交付异常时，其他不受影响的船继续生产。如果提示指令未确认，请先核对船台和两船货舱，再暂停并恢复订单，让暂时跳过的船重新参与。
+
+退出游戏，在管理器「在线 Mod」中点「检查 Mod 更新」，单独更新「小队工业」。升级保留原启用状态。[单独下载小队工业 1.0.5](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r16/MasadaSquad-1.0.5-b27304004.zip) · [管理订单和选船](#小队工业-104)
 
 ## [r15 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r15)
 
@@ -73,7 +85,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **舰长立绘** | 替换 8 张舰长全身立绘和 8 张头像。 |
 | **势力界面优化** | 在势力页调整涂装，切换 31 种船型并拖动旋转预览。[查看操作](#势力界面优化-100) |
 | **周围仓库** | 在「货舱」→「附近的货物」中搜索附近己方舰船的货物。将物品拖到本船空槽装配，或拖到货舱移动一堆。可按物品或筛选结果一键转入本船。 |
-| **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「舰船」→「小队命令」，安排造船、制造、拆解、研究和研读。查看材料缺口，点击「最大」按当前可造数量下单。[管理订单和选船](#小队工业-104) |
+| **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「舰船」→「小队命令」，安排造船、制造、拆解、研究和研读。查看材料缺口，点击「最大」按当前可造数量下单。[多船同时生产](#小队工业-105) · [管理订单和选船](#小队工业-104) |
 | **自律** | 在舰队页设置自动加油、紧急避险、自动护航和战场撤离。[查看触发条件](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)。 |
 | **该死的空间站** | 选中舰船，在空间站附近右键，点击「巡航进附近空港」。即使点中其他船，也会寻找右键位置 100 km 内最近的空间站并按原版规则停靠。 |
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
@@ -82,6 +94,8 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
 ## 文件扫描
+
+r16 仅更新小队工业的 `industry.lua`、`scheduler.lua`、`transfer.lua` 和 `ui.lua`。2026 年 12 月 16 日，本机 Microsoft Defender 扫描了小队工业 ZIP 和解压文件，未发现威胁。这 4 个脚本未另行送检 VirusTotal。DLL、其余 12 个 ZIP 和 CN NVCX 订阅与 r15 一致。
 
 r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 年 12 月 15 日，本机 Microsoft Defender 扫描了 ZIP 和解压后的 6 个脚本，未发现威胁。这 6 个脚本未另行送检 VirusTotal。其他 12 个 ZIP 的 SHA-256 与 r14 相同，沿用下方记录。
 
@@ -99,16 +113,16 @@ r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 �
 | 该死的空间站 | 1.0.2 | 1/66 · Cynet，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
 | 舰队任务 | 1.0.1 | 0/66 · 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
 | 我要进货 | 1.0.2 | 1/66 · Cynet，待复核 | `0ef63af7f408` | [查看报告](https://www.virustotal.com/gui/file/0ef63af7f40878378e134dc53012f9d8a96de7af77b5b7e22fe0bf1e1db2d805/detection) |
-| 小队工业 | 1.0.4 | 0/66 · 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
+| 小队工业 | 1.0.5 | 0/66 · 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
 
 宇宙行商 DLL 在独立目录重建后与送检样本逐字节一致。本机 Microsoft Defender 对该 ZIP 和解压副本的扫描未发现威胁。以上结果无法排除 Cynet 报告的风险。
 
 ### Lua 扫描报告
 
-小队工业 1.0.4 更新了 `main.lua`、`fleet.lua`、`roster.lua`、`scheduler.lua` 和 `ui.lua`。本机 Microsoft Defender 扫描了小队工业 ZIP 和解压后的文件，未发现威胁。此处未列这 5 个新脚本的 VirusTotal 报告。下方其余 29 个脚本的报告均未见恶意或可疑判定。未检出不保证安全。
+下表只列出 SHA-256 与原报告一致的 27 个脚本。小队工业 1.0.5 仅有 `catalog.lua` 与此前的报告匹配。[旧版扫描记录](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r15/README.md#lua-扫描报告)保留在 r15。未检出不保证安全。
 
 <details>
-<summary>展开查看 29 个 Lua 文件的报告</summary>
+<summary>展开查看 27 个 Lua 文件的报告</summary>
 
 | Mod | 脚本数 | 点击文件名查看 VirusTotal 报告 |
 | --- | --- | --- |
@@ -118,7 +132,7 @@ r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 �
 | 该死的空间站 1.0.2 | 1 | [main.lua](https://www.virustotal.com/gui/file/3732a069a589fb3ad7a1a1fa5704d08fc532ded7503eaebcdcbd90aec307b881/detection) |
 | 舰队任务 1.0.1 | 4 | [main.lua](https://www.virustotal.com/gui/file/a61ac246bb2f74bed1e1311be3ba0e9ed14deaee8b71bfa5f2fdcdfa9b6d1f95/detection) · [fleet.lua](https://www.virustotal.com/gui/file/4261750d6761c7b4e9fbfa5e8926e716d696208c784438f4b209e3aaf56ce633/detection) · [missions.lua](https://www.virustotal.com/gui/file/4e588c66173734aa5e97d542982356f92b51a1039ff0f5e79cde7a26455c79b9/detection) · [ui.lua](https://www.virustotal.com/gui/file/0587057b773ea47bfb7ee31ded5386bd681f2465ddd5342499ede0c487e6a6ba/detection) |
 | 我要进货 1.0.2 | 3 | [main.lua](https://www.virustotal.com/gui/file/2e7a3011882d17574215e26de8c7de59cc7007d57238b58d29a03eb1e245aeba/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [ui.lua](https://www.virustotal.com/gui/file/6cc1280daeab2a1d062982c2e6132c264379813b54bc747dc5d7cda6131cfc35/detection) |
-| 小队工业 1.0.4 | 3 / 8 | [catalog.lua](https://www.virustotal.com/gui/file/50ee65bdac9835d57dc14e8969665ee4d3408f43d0e599239e744e8c06252c3e/detection) · [industry.lua](https://www.virustotal.com/gui/file/a294c947bec7072c9449d48dcf2a05ea6a097e7462f5a78b7ce961fd7cfe0094/detection) · [transfer.lua](https://www.virustotal.com/gui/file/4dfce2c12cbd6b1184b57a28774ded73b209cf2bd49ada3839537e9020eb3f2f/detection) |
+| 小队工业 1.0.5 | 1 / 8 | [catalog.lua](https://www.virustotal.com/gui/file/50ee65bdac9835d57dc14e8969665ee4d3408f43d0e599239e744e8c06252c3e/detection) |
 | MasadaTempo 0.1.0 | 2 | [main.lua](https://www.virustotal.com/gui/file/325b574917200e5e82adb69bcbbb705f179e4ac9558b143343a18a8733e939fd/detection) · [tempo.lua](https://www.virustotal.com/gui/file/f1234c20ac82f0638e550dda2ee4c37f06389fa731f7253b24b491f31f27dcda/detection) |
 
 </details>

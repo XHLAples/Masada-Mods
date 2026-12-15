@@ -5,9 +5,34 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 **[浏览并下载 Mod](仓库清单.md)**　·　[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)　·　[全部版本](https://github.com/nvbinbin/Masada-Mods/releases)　·　[投稿指南](CONTRIBUTING.md)
 
 > [!WARNING]
-> **建议暂不启用蓝图商人、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
+> **建议暂不启用宇宙行商、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
 >
 > [7 份 DLL 报告](#dll-扫描报告) · [29 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+
+## [r14 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r14)
+
+### 宇宙行商 1.1.0
+
+原「蓝图商人」现已更名为「宇宙行商」。打开「舰队 → 声望」，在「次要势力」里查看关系。点商店标记选中货船，抵达后点击右下角「装配」「数据」旁的「商店」。选中商品，确认价格和交付位置后点击「购买」。
+
+**升级前请停用旧版并备份存档。** 管理器沿用原有条目，升级保留开关。新 DLL 仍有一条 Cynet 告警，建议暂不启用。旧存档里正在来访的蓝图商队保留原货单和售出记录。联机需房主、服务端和所有玩家启用同一版本。回退请恢复升级前的存档，移除模块请恢复首次启用前的存档。
+
+四类商队共用来访计时。每次只来一类，**各占 25%**。每队有 120 艘舰船，包括 4 艘 Nashak 主力舰和 1 艘 Zamila 商船。
+
+| 商队 | 每次提供 22 种商品 | 交付方式 |
+| --- | --- | --- |
+| 蓝图 | 跨势力抽取，约为大型空间站蓝图种类的两倍。可能出现主力舰蓝图。 | 放入己方船的货舱。 |
+| 舰船 | 提供不同规模的舰船，有 2% 的机会带来 Nashak 主力舰。 | 新船带舰长，直接在买方舰船附近加入舰队。装备自行装配。 |
+| 炮塔 | 提供可直接装配的成品，稀有款最高 T6。 | 放入有足够空间和载重的货舱。 |
+| 模块 | 提供可直接装配的成品，稀有款最高 T6。 | 放入有足够空间和载重的货舱。 |
+
+- **交易**　无需停靠。货船 10 km 内、未停在空间站的己方船按距离由近到远合并付款。货物交给最近能装下的船。所有玩家共享同一份货单，每种仅 1 份。货单和价格在商队生成时确定，不补货，读档不刷新。
+- **价格**　按对应商品的原版基准价浮动。普通品为 65%～90%，高级品为 80%～95%，稀有品为 110%～135%，主力舰和主力舰蓝图为 120%～145%。
+- **来访**　每 10 个游戏分钟判定一次。初始概率 10%，没来则下次增加 10 个百分点。出现后概率重置，冷却 10～30 个游戏分钟。抵达后营业 10 个游戏分钟，再编队巡航离开。
+- **关系**　从中立 0.00 开始，每个游戏分钟自然恢复 1 点，最高恢复到 +50。每买一件另加 2 点，最高 +100。达到 +50 后冷却固定 10 分钟，达到 +100 后基础概率升至 20%。
+- **敌对**　攻击商队会让攻击方的关系降至 −100，商队反击并拒绝交易。无法付费和解，关系自然恢复到 0 后重新计时。
+
+[宇宙行商 1.1.0 安装包](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r14/MasadaBlueprintMerchant-1.1.0-b27304004.zip) · [DLL 扫描报告](#dll-扫描报告) · 其余 11 个包和 CN NVCX 订阅未变，正式服未部署此 Mod。
 
 ## [r13 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r13)
 
@@ -26,25 +51,6 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 
 [单独下载小队工业 1.0.4](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r13/MasadaSquad-1.0.4-b27304004.zip) · 其余 11 个包和 CN NVCX 订阅不变。
 
-## [r12 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r12)
-
-### 蓝图商人 1.0.1
-
-星图商会的 120 艘舰船中，有 4 艘 Nashak 主力舰和 1 艘 Zamila 货船。点货船旁的商店标记即可选中它。到达后，在右下角「装配」「数据」旁点击「商店」，选好蓝图并确认收货船后购买。
-
-**先备份世界存档。** 商会、关系和在途商队会写进存档。联机时服务端、房主和所有玩家必须启用同一版本，不能与手动测试版 1.0.0 混用。恢复原版时请先退出游戏或停服，移除模块并还原启用前的存档。
-
-| 交易规则 | 游戏内效果 |
-| --- | --- |
-| 货单 | 每次 22 种跨势力蓝图，所有玩家共用，每种仅 1 份。货单和价格在商队生成时确定，读档不刷新。 |
-| 付款和交货 | 无需停靠。商船 10 km 内、未停在空间站的己方舰船按距离从近到远合并付款，最近有一格空位的船收货。 |
-| 价格 | 常规蓝图为基准价的 65%～90%，每次另有 5～7 种高级蓝图，价格为 80%～95%。稀有蓝图有 30% 的机会出现，价格为 110%～135%。主力舰蓝图单独判定，概率 2%，价格为 120%～145%。 |
-| 来访 | 每 10 个游戏分钟判定一次，初始概率 10%，没来则下次加 10 个百分点。出现后概率重置，冷却 10～30 个游戏分钟。抵达后营业 10 个游戏分钟，再编队巡航离开。 |
-| 关系 | 从 0 开始，每个游戏分钟自然恢复 1 点，最高恢复到 +50。每买一张另加 2 点，最高 +100。达到 +50 后冷却固定 10 分钟，达到 +100 后基础概率升到 20%。 |
-| 敌对 | 攻击商队后，攻击方与商会的关系降至 −100，商队反击并拒绝交易。无法付费和解，关系自然恢复到 0 后重新计时。 |
-
-其余 11 个包和 CN NVCX 订阅未变。蓝图商人不在服务器必装清单中，请先确认房主或服务端也已启用。[查看 r11 的自律与界面更新](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)
-
 ## 功能一览
 
 | 功能 | 说明 |
@@ -57,20 +63,20 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **该死的空间站** | 选中舰船，在空间站附近右键，点击「巡航进附近空港」。即使点中其他船，也会寻找右键位置 100 km 内最近的空间站并按原版规则停靠。 |
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
 | **我要进货** | 空间站市场显示自然补货倒计时。点「立即进货」，花 1 点和 1 万信用点，5 游戏秒后到货。每站共享 4 点，每 5 游戏分钟恢复 1 点。支持单机，联机需服务端与所有玩家启用同版。 |
-| **蓝图商人** | 选中带商店标记的货船，调度附近的船购买限量蓝图。[查看来访与交易规则](#蓝图商人-101) |
+| **宇宙行商** | 在「声望」查看关系。选中有商店标记的货船，可买到蓝图、整舰、炮塔或模块。[查看来访与交易规则](#宇宙行商-110) |
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
 ## 文件扫描
 
-2026 年 12 月 15 日，按 r13 包内文件的 SHA-256 核对了 7 个 DLL 和 34 个 Lua 文件。7 个 DLL 和 29 个 Lua 文件与 [r12](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r12/README.md#文件扫描) 相同，沿用下方逐文件报告。
+2026 年 12 月 15 日，按 r14 包内文件的 SHA-256 核对了 7 个 DLL 和 34 个 Lua 文件。宇宙行商新送检 1 个 DLL 和 3 个 Lua 脚本。其余 6 个 DLL 和 31 个 Lua 脚本与 [r13](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r13/README.md#文件扫描) 相同，沿用其中已有的报告。
 
 ### DLL 扫描报告
 
-逐一统计各包内的 `dlls/main.dll`。分母只计给出判定的引擎，每个 DLL 另有 3 个引擎不支持该类型，蓝图商人和周围仓库各有 1 个超时。
+逐一统计各包内的 `dlls/main.dll`。分母只计给出判定的引擎，每个 DLL 另有 3 个引擎不支持该类型，周围仓库有 1 个超时。
 
 | Mod | 版本 | 恶意判定 | SHA-256 前 12 位 | VirusTotal |
 | --- | --- | --- | --- | --- |
-| 蓝图商人 | 1.0.1 | 1/65 · Cynet，待复核 | `87c5baba0ac0` | [查看报告](https://www.virustotal.com/gui/file/87c5baba0ac070ffb119aac2e4ad2e3d8f61d5160aeeb453da2a20c422142edc/detection) |
+| 宇宙行商 | 1.1.0 | 1/66 · Cynet，待复核 | `7cfc2972a243` | [查看报告](https://www.virustotal.com/gui/file/7cfc2972a24384cb8c02d5c52b2b2a25d329a3f2289774f3d5b41daac47ce28e/detection) |
 | 自律 | 1.1.0 | 1/66 · Cynet，待复核 | `b195c7b57969` | [查看报告](https://www.virustotal.com/gui/file/b195c7b5796954542d0f4e5fdcc6b09de084571ce38b623f6b4eacd42fe8401f/detection) |
 | 周围仓库 | 1.1.2 | 1/65 · Cynet，待复核 | `29904b8889ec` | [查看报告](https://www.virustotal.com/gui/file/29904b8889ec1c4af35e8cd4dabb55701ec2f85986094d80d8524c9869902eb0/detection) |
 | 该死的空间站 | 1.0.2 | 1/66 · Cynet，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
@@ -78,18 +84,18 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | 我要进货 | 1.0.2 | 1/66 · Cynet，待复核 | `0ef63af7f408` | [查看报告](https://www.virustotal.com/gui/file/0ef63af7f40878378e134dc53012f9d8a96de7af77b5b7e22fe0bf1e1db2d805/detection) |
 | 小队工业 | 1.0.4 | 0/66 · 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
 
-蓝图商人 DLL 在独立目录重建后与送检样本逐字节一致。本机 Microsoft Defender 对该 ZIP 和解压副本的扫描未发现威胁。以上结果无法排除 Cynet 报告的风险。
+宇宙行商 DLL 在独立目录重建后与送检样本逐字节一致。本机 Microsoft Defender 对该 ZIP 和解压副本的扫描未发现威胁。以上结果无法排除 Cynet 报告的风险。
 
 ### Lua 扫描报告
 
-小队工业 1.0.4 更新了 `main.lua`、`fleet.lua`、`roster.lua`、`scheduler.lua` 和 `ui.lua`。本机 Microsoft Defender 扫描了小队工业 ZIP 和解压后的文件，未发现威胁。此处未列这 5 个新脚本的 VirusTotal 报告。其余 29 个脚本的原有报告均未见恶意或可疑判定。未检出不保证安全。
+小队工业 1.0.4 更新了 `main.lua`、`fleet.lua`、`roster.lua`、`scheduler.lua` 和 `ui.lua`。本机 Microsoft Defender 扫描了小队工业 ZIP 和解压后的文件，未发现威胁。此处未列这 5 个新脚本的 VirusTotal 报告。下方其余 29 个脚本的报告均未见恶意或可疑判定。未检出不保证安全。
 
 <details>
 <summary>展开查看 29 个 Lua 文件的报告</summary>
 
 | Mod | 脚本数 | 点击文件名查看 VirusTotal 报告 |
 | --- | --- | --- |
-| 蓝图商人 1.0.1 | 4 | [main.lua](https://www.virustotal.com/gui/file/ca5fb1f623ca8ec96606a1eddc70b686abbc7c910b0233c329a3380ac805fb2a/detection) · [hud.lua](https://www.virustotal.com/gui/file/526b5cce2b56cc32fa02c33e9ae010b42c282a3bfd3fc6d5c33dc9d29d2b17da/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [shop.lua](https://www.virustotal.com/gui/file/f6c1cc2792e4d5ec9fb0e078f05f30245de1ad4ae06cb735868c9f477c2e85e4/detection) |
+| 宇宙行商 1.1.0 | 4 | [main.lua](https://www.virustotal.com/gui/file/72fdc780d41d47a429639718547336ead0eed1d12fbb7087f2b2c8aadab715b4/detection) · [hud.lua](https://www.virustotal.com/gui/file/1ae4e3f83ec347456ab169e89973a2ec2bbb9efc81b98163a2d03fbb349547e7/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [shop.lua](https://www.virustotal.com/gui/file/d182d4f0c3a9384e3eb7f38a19c4dd104699ad32c0811f6ba08bc8fc2ade608a/detection) |
 | 自律 1.1.0 | 6 | [main.lua](https://www.virustotal.com/gui/file/2c292d2edf7e1a363d9cc96bc2d5ce28cee5e568353111fbe2c99572f46c0fc7/detection) · [controller.lua](https://www.virustotal.com/gui/file/2c8536d35cd6613a74c862fb6bd967f0bf0b823e37a50bda5dc0b2ac7df8099e/detection) · [fleet.lua](https://www.virustotal.com/gui/file/6420b3907dd5aea29f1ba2c5052b8a69845d2f84a6189b8d34747a2055b6afbd/detection) · [hangars.lua](https://www.virustotal.com/gui/file/15286818e6783a1e88cb5be60a2748281f6b084d5c487ffaf18b133b0479edd7/detection) · [route.lua](https://www.virustotal.com/gui/file/1bf051b7b2c1ef26736ec973bcfbd1fb7939ff70f22b371510f5317c4f174a29/detection) · [ui.lua](https://www.virustotal.com/gui/file/5cdb3b3bbaca67cec2ee76cbb1bc2a955d2fb68b2c644f7e8df47a92c7b4f119/detection) |
 | 周围仓库 1.1.2 | 6 | [main.lua](https://www.virustotal.com/gui/file/41c0eb6dc4832bb80176203edbcf175f900b6cc59878e9f78d91d9fa3be4090a/detection) · [actions.lua](https://www.virustotal.com/gui/file/a85db558ad3041d0839aedffb5abe7c0c3ba4a39f40ef4fa12ed0baf1afc0571/detection) · [catalog.lua](https://www.virustotal.com/gui/file/d1a6307412b62069a00ff9acb4408c35d343d2ec2d4f8c200b7bee6f2cd58b5c/detection) · [drag.lua](https://www.virustotal.com/gui/file/aa745526005dff54b0d3d70aae13f8c7e0cf794f801aaa904bbc2c67474bf2d6/detection) · [model.lua](https://www.virustotal.com/gui/file/530bc25861f5d0a32f49a92adefa4b38b09c239a6b367e5b8921d0764a656d4f/detection) · [ui.lua](https://www.virustotal.com/gui/file/224ecc815b951f68c012344ada1fb51a0c4c9652f8e4e835801f9cd525a25849/detection) |
 | 该死的空间站 1.0.2 | 1 | [main.lua](https://www.virustotal.com/gui/file/3732a069a589fb3ad7a1a1fa5704d08fc532ded7503eaebcdcbd90aec307b881/detection) |
@@ -147,7 +153,7 @@ Mod 检测结果只涵盖列出的 DLL 和 Lua 文件，不含整个 ZIP 或 PAK
 
 ### 加入 CN NVCX
 
-打开「在线 Mod」→「同步服务器」。当前只需启用 **介绍补全** 和 **道具与蓝图名称**，「蓝图商人」等改变世界模拟的模块需要全员配套。服务器未启用时，请在加入前停用。
+打开「在线 Mod」→「同步服务器」。当前只需启用 **介绍补全** 和 **道具与蓝图名称**，「宇宙行商」等改变世界模拟的模块需要全员配套。服务器未启用时，请在加入前停用。
 
 自行配置时，请使用同一批次的两个资源包，确保「道具与蓝图名称」的优先级高于「介绍补全」。
 
@@ -185,9 +191,9 @@ Mod 检测结果只涵盖列出的 DLL 和 Lua 文件，不含整个 ZIP 或 PAK
 
 官方 ZIP 的 SHA-256 为 `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`。
 
-**周围仓库、小队工业、自律、该死的空间站、舰队任务、我要进货和蓝图商人**
+**周围仓库、小队工业、自律、该死的空间站、舰队任务、我要进货和宇宙行商**
 
-将 ZIP 内的 `MasadaCargo`、`MasadaSquad`、`MasadaAutonomy`、`MasadaDamnStation`、`MasadaFleet`、`MasadaRestock` 或 `MasadaBlueprintMerchant` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在对应模块文件夹内新建空文件 `enabled.txt`。这七项含 DLL，不能通过纯 Lua 脚本入口导入。请先查看上方告警和报告。蓝图商人联机需全员同版，「我要进货」沿用 r10 协议，勿与 r9 混用。
+将 ZIP 内的 `MasadaCargo`、`MasadaSquad`、`MasadaAutonomy`、`MasadaDamnStation`、`MasadaFleet`、`MasadaRestock` 或 `MasadaBlueprintMerchant` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在对应模块文件夹内新建空文件 `enabled.txt`。这七项含 DLL，不能通过纯 Lua 脚本入口导入。请先查看上方告警和报告。宇宙行商联机需全员同版，「我要进货」沿用 r10 协议，勿与 r9 混用。
 
 **MasadaTempo**
 

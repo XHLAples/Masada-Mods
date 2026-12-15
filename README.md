@@ -5,7 +5,9 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 **[浏览并下载 Mod](仓库清单.md)**　·　[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)　·　[全部版本](https://github.com/nvbinbin/Masada-Mods/releases)　·　[投稿指南](CONTRIBUTING.md)
 
 > [!WARNING]
-> **建议暂不启用「周围仓库」「该死的空间站」和「我要进货」。** 这三个 Mod 的 DLL 在本次扫描中出现告警，原因尚待复核。[查看 r9 的 6 份 DLL 扫描报告](#dll-扫描报告)
+> **建议暂不启用「周围仓库」「该死的空间站」和「我要进货」。** Cynet 将这三个 Mod 的 DLL 标为恶意，原因待复核。r9 的 30 个 Lua 脚本均未见恶意或可疑告警。
+>
+> [6 份 DLL 报告](#dll-扫描报告) · [30 份 Lua 报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
 
 ## 功能一览
 
@@ -21,9 +23,13 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **我要进货** | 空间站市场显示自然补货倒计时。点「立即进货」，花 1 点和 1 万信用点，5 游戏秒后到货。每站共享 4 点，每 5 游戏分钟恢复 1 点。支持单机，联机需服务端与所有玩家启用同版。 |
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
-## DLL 扫描报告
+## 文件扫描
 
-2026 年 12 月 15 日 11:24（北京时间），我们将 [r9 发行包](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r9)里的 6 个 `dlls/main.dll` 分别提交给 VirusTotal 扫描。每个 DLL 的 SHA-256 均与签名清单一致。点击报告可查看最新检测明细。
+2026 年 12 月 15 日，我们按签名清单核对了 [r9 发行包](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r9)中全部 **6 个 DLL 和 30 个 Lua 文件**的 SHA-256，并逐个核对 VirusTotal 报告。下表记录当日结果，链接可查看最新报告。
+
+### DLL 扫描报告
+
+每个 Mod 检查的是 `dlls/main.dll`。三份出现告警的报告均只有 Cynet 报警，目前无法确认感染或误报。每份报告有 3 个引擎不支持该类型，「周围仓库」另有 1 个引擎超时。
 
 | Mod | 版本 | 本次核对 | DLL 的 SHA-256 前 12 位 | VirusTotal |
 | --- | --- | --- | --- | --- |
@@ -34,9 +40,57 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | 舰队任务 | 1.0.0 | 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
 | 我要进货 | 1.0.0 | ⚠️ 有告警，待复核 | `9372ebe76b62` | [查看报告](https://www.virustotal.com/gui/file/9372ebe76b626e32c583bf37da0d068b58dfc6737cf5f96bf120d60cbcd45e7c/detection) |
 
-扫描只覆盖上述 DLL，未覆盖 Lua 脚本、UE4SS 或整个 ZIP。部分引擎不支持该文件类型。单次扫描无法保证文件安全，出现告警也不足以确认感染。
+### Lua 扫描报告
 
-核对本地文件时，在解压后的 Mod 目录中运行 `Get-FileHash .\dlls\main.dll -Algorithm SHA256`，将完整结果与对应报告中的 SHA-256 比较。
+7 个 Mod 的 30 个脚本均未见恶意或可疑告警。每份报告有 54～58 个引擎未检出，11～12 个引擎不支持该文件类型，部分报告另有超时或失败。
+
+<details>
+<summary>展开查看 30 个脚本的逐文件报告</summary>
+
+| Mod | 脚本数 | 点击文件名查看 VirusTotal 报告 |
+| --- | ---: | --- |
+| 周围仓库 1.1.0 | 6 | [main.lua](https://www.virustotal.com/gui/file/79db5505e9f677a1dd92b0417ba88267c4680b283d2041ea2709ff48315736b1/detection) · [actions.lua](https://www.virustotal.com/gui/file/d392f7c933c238782ad0f42970d704ec52ac488dd963e24b50111c9839ec8e14/detection) · [catalog.lua](https://www.virustotal.com/gui/file/d1a6307412b62069a00ff9acb4408c35d343d2ec2d4f8c200b7bee6f2cd58b5c/detection) · [drag.lua](https://www.virustotal.com/gui/file/2454448ff8fc7f93ffcc9d54826580d8a2b21b2bb005e235dab79ea74afa6e35/detection) · [model.lua](https://www.virustotal.com/gui/file/530bc25861f5d0a32f49a92adefa4b38b09c239a6b367e5b8921d0764a656d4f/detection) · [ui.lua](https://www.virustotal.com/gui/file/71cc08cb4e7c6a86c6045c721c9b3e19e895ceedf6781d11c85ffc2457b0fb6d/detection) |
+| 小队工业 1.0.2 | 8 | [main.lua](https://www.virustotal.com/gui/file/c374a02c20e17f586cea83cc697fdfa625a422c6474578bae960cc0a752591d2/detection) · [catalog.lua](https://www.virustotal.com/gui/file/50ee65bdac9835d57dc14e8969665ee4d3408f43d0e599239e744e8c06252c3e/detection) · [fleet.lua](https://www.virustotal.com/gui/file/f837a25825cc3b3ea92fb7f5d0293c9c01074edea44e5a2ea9b1ebd505b6b4f7/detection) · [industry.lua](https://www.virustotal.com/gui/file/a294c947bec7072c9449d48dcf2a05ea6a097e7462f5a78b7ce961fd7cfe0094/detection) · [roster.lua](https://www.virustotal.com/gui/file/db2c1a1b08c070862865b9e61bccbc39542d3d57b2bdbeaeaa35d79aa6231724/detection) · [scheduler.lua](https://www.virustotal.com/gui/file/f69338dcf0739b9d7148a0a1f4de31ad0a950d5aa5ecb3d76fd663894509025b/detection) · [transfer.lua](https://www.virustotal.com/gui/file/4dfce2c12cbd6b1184b57a28774ded73b209cf2bd49ada3839537e9020eb3f2f/detection) · [ui.lua](https://www.virustotal.com/gui/file/8476b315e3d4eef9821bbdee904b1ea858492bd3a2d869fdf99dce30636d721a/detection) |
+| 自律 1.0.0 | 6 | [main.lua](https://www.virustotal.com/gui/file/512292d5e5e259a30619184bbc2e22f4bc0cd864cbb95496499810313f0a50dc/detection) · [controller.lua](https://www.virustotal.com/gui/file/cfd97e2fa66756206d4b46699e093ebba5e1d137799618c9a97347e3f9214291/detection) · [fleet.lua](https://www.virustotal.com/gui/file/58554422d0e45a301e477e639ad104e81c5f9d5ee8ef9ff57dd0f79ad7ac9703/detection) · [hangars.lua](https://www.virustotal.com/gui/file/15286818e6783a1e88cb5be60a2748281f6b084d5c487ffaf18b133b0479edd7/detection) · [route.lua](https://www.virustotal.com/gui/file/c130eaee71c9dcdcc9ef168ab77483a22a3e90a192d72eadf1f24030a61f3a5f/detection) · [ui.lua](https://www.virustotal.com/gui/file/f23dd9beb48d1c9481cfe86ea74457839b479b9fc98ff3b12490dde566b104a3/detection) |
+| 该死的空间站 1.0.0 | 1 | [main.lua](https://www.virustotal.com/gui/file/852953dbbd754e7ee831ddb19e8588f0d2f0fda54324901fadf5ee9be3a4f73f/detection) |
+| 舰队任务 1.0.0 | 4 | [main.lua](https://www.virustotal.com/gui/file/a61ac246bb2f74bed1e1311be3ba0e9ed14deaee8b71bfa5f2fdcdfa9b6d1f95/detection) · [fleet.lua](https://www.virustotal.com/gui/file/4261750d6761c7b4e9fbfa5e8926e716d696208c784438f4b209e3aaf56ce633/detection) · [missions.lua](https://www.virustotal.com/gui/file/4e588c66173734aa5e97d542982356f92b51a1039ff0f5e79cde7a26455c79b9/detection) · [ui.lua](https://www.virustotal.com/gui/file/feea4b2847bd681adbf9df0b87efaf965bbb362470d333deb70734a5ca6b619b/detection) |
+| 我要进货 1.0.0 | 3 | [main.lua](https://www.virustotal.com/gui/file/2e7a3011882d17574215e26de8c7de59cc7007d57238b58d29a03eb1e245aeba/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [ui.lua](https://www.virustotal.com/gui/file/17c5f707bbb8ff2176a9157f8afe847e18a8397299dd266dc67a892a521e7a0a/detection) |
+| MasadaTempo 0.1.0 | 2 | [main.lua](https://www.virustotal.com/gui/file/325b574917200e5e82adb69bcbbb705f179e4ac9558b143343a18a8733e939fd/detection) · [tempo.lua](https://www.virustotal.com/gui/file/f1234c20ac82f0638e550dda2ee4c37f06389fa731f7253b24b491f31f27dcda/detection) |
+
+</details>
+
+### 管理器菜单与 UE4SS
+
+<details>
+<summary>展开查看游戏内菜单、UE4SS 运行库及原包附带脚本的 15 份报告</summary>
+
+[管理器 v1.5.3](https://github.com/nvbinbin/Masada-Mod-Manager/releases/tag/v1.5.3) 的游戏内菜单脚本和 [UE4SS 4.0.0 官方包](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0) 的 14 个文件均未见恶意或可疑告警。本次补交了菜单脚本，UE4SS 各文件按 SHA-256 查询已有报告。
+
+| 用途 | 文件与报告 | 分析日期（北京时间） | 未检出 | 超时 | 失败 | 不支持 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 可选菜单 | [MasadaManager/Scripts/main.lua](https://www.virustotal.com/gui/file/ec53c73cf6f1b9b1a2953129e2585516b67170ecf448e9221dd73740e061f7b9/detection) | 2026-12-15 | 58 | 0 | 0 | 11 |
+| 运行库 | [dwmapi.dll](https://www.virustotal.com/gui/file/21fafb3e49958e2b16721d57d5c1af3efcaaae6d91a430bb6124a67e80f5fb42/detection) | 2026-12-14 | 66 | 0 | 0 | 3 |
+| 运行库 | [ue4ss/UE4SS.dll](https://www.virustotal.com/gui/file/3843d81a8280096b0de3c750eebf15507e374c250dc551cbf07e7be7acc1e2ba/detection) | 2026-12-10 | 61 | 4 | 2 | 3 |
+| 原包附带 | [BPML_GenericFunctions/main.lua](https://www.virustotal.com/gui/file/df87c361cdfc231ac8017ff9b930c323fac09f436ca4c41d48e952ff4b38d38f/detection) | 2026-03-03 | 59 | 0 | 0 | 13 |
+| 原包附带 | [BPModLoaderMod/main.lua](https://www.virustotal.com/gui/file/40d02e6ca9441913b6be5f3c9b78c10af5769ba62f35d77f76e8c1e56e77ebd7/detection) | 2026-11-02 | 58 | 0 | 0 | 13 |
+| 原包附带 | [CheatManagerEnablerMod/main.lua](https://www.virustotal.com/gui/file/15c7722168eb8966ed454e900e04de4b0ade42657905d8016c0e0660c119cd9e/detection) | 2026-11-19 | 58 | 0 | 1 | 12 |
+| 原包附带 | [ConsoleCommandsMod/dump_object.lua](https://www.virustotal.com/gui/file/365b7e8a803f8ae917f54f6c852854c681e388227dd1f94b0ea3f6fb938b5086/detection) | 2026-08-31 | 56 | 0 | 2 | 13 |
+| 原包附带 | [ConsoleCommandsMod/main.lua](https://www.virustotal.com/gui/file/5bf33cd4ef9f6a155fe5f7842218a6486c2c227858ffd99806e75d81d0da9f27/detection) | 2025-10-29 | 59 | 0 | 0 | 13 |
+| 原包附带 | [ConsoleCommandsMod/set.lua](https://www.virustotal.com/gui/file/876e7de49f0e30a4329c081472bc7d5e1948459c774b7abbb8be4b6323f16ec8/detection) | 2026-08-31 | 57 | 0 | 1 | 13 |
+| 原包附带 | [ConsoleCommandsMod/summon_unloaded_assets.lua](https://www.virustotal.com/gui/file/194b557404b6078767f8b57b836aa44d084cf6f3f2cbde71a6831857567f8103/detection) | 2026-08-31 | 57 | 0 | 0 | 12 |
+| 原包附带 | [ConsoleEnablerMod/main.lua](https://www.virustotal.com/gui/file/4455bf19d498b74747ea17e61e118464fa3a010b8ecfebc9c92804ecb73357ab/detection) | 2026-12-10 | 59 | 0 | 0 | 11 |
+| 原包附带 | [Keybinds/main.lua](https://www.virustotal.com/gui/file/297dd6f7f560e1cebc15cd4509ad481495d9179f5758a8034be4c417a369803a/detection) | 2026-09-12 | 58 | 0 | 0 | 13 |
+| 原包附带 | [LineTraceMod/main.lua](https://www.virustotal.com/gui/file/05c181a5cc3cb24e0bd7496d6bbc14a1111d0a1e731a2526203b41b07d972dae/detection) | 2025-10-29 | 59 | 0 | 0 | 13 |
+| 原包附带 | [shared/UEHelpers/UEHelpers.lua](https://www.virustotal.com/gui/file/7476f02eef0c87bfeab169f2ffe2e704363faeaae4bf9f1bda574b1e34f4a0e9/detection) | 2026-10-07 | 58 | 0 | 0 | 13 |
+| 原包附带 | [SplitScreenMod/main.lua](https://www.virustotal.com/gui/file/05094ab61f016ebfcb651a0271a4c614884881b847090e6a74e6a51754e088db/detection) | 2026-10-14 | 57 | 0 | 0 | 13 |
+
+管理器安装 UE4SS 时只取两个 DLL、设置和许可文件。官方包附带的 12 个 Lua 文件不会随运行库安装。
+
+</details>
+
+**如何核对**　在解压后的 Mod 目录中用 PowerShell 运行 `Get-FileHash .\Scripts\main.lua -Algorithm SHA256`，将路径换成要检查的文件，再与报告中的完整 SHA-256 比对。
+
+扫描范围仅限列出的文件，不含整个 ZIP、PAK 或管理器 EXE。未检出不保证安全。超时、失败和不支持均不计入未检出。
 
 ## 安装与更新
 

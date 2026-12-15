@@ -4,6 +4,9 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 
 **[浏览并下载 Mod](仓库清单.md)**　·　[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)　·　[全部版本](https://github.com/nvbinbin/Masada-Mods/releases)　·　[投稿指南](CONTRIBUTING.md)
 
+> [!WARNING]
+> **建议暂不启用「周围仓库」「该死的空间站」和「我要进货」。** 这三个 Mod 的 DLL 在本次扫描中出现告警，原因尚待复核。[查看 r9 的 6 份 DLL 扫描报告](#dll-扫描报告)
+
 ## 功能一览
 
 | 功能 | 说明 |
@@ -17,6 +20,23 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
 | **我要进货** | 空间站市场显示自然补货倒计时。点「立即进货」，花 1 点和 1 万信用点，5 游戏秒后到货。每站共享 4 点，每 5 游戏分钟恢复 1 点。支持单机，联机需服务端与所有玩家启用同版。 |
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
+
+## DLL 扫描报告
+
+2026 年 12 月 15 日 11:24（北京时间），我们将 [r9 发行包](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r9)里的 6 个 `dlls/main.dll` 分别提交给 VirusTotal 扫描。每个 DLL 的 SHA-256 均与签名清单一致。点击报告可查看最新检测明细。
+
+| Mod | 版本 | 本次核对 | DLL 的 SHA-256 前 12 位 | VirusTotal |
+| --- | --- | --- | --- | --- |
+| 周围仓库 | 1.1.0 | ⚠️ 有告警，待复核（另有超时） | `29904b8889ec` | [查看报告](https://www.virustotal.com/gui/file/29904b8889ec1c4af35e8cd4dabb55701ec2f85986094d80d8524c9869902eb0/detection) |
+| 小队工业 | 1.0.2 | 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
+| 自律 | 1.0.0 | 未见告警 | `a0a4de425a45` | [查看报告](https://www.virustotal.com/gui/file/a0a4de425a4529a16279a1589fdd562ef31da4c8d8ccf0f52a17d322612d9fdb/detection) |
+| 该死的空间站 | 1.0.0 | ⚠️ 有告警，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
+| 舰队任务 | 1.0.0 | 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
+| 我要进货 | 1.0.0 | ⚠️ 有告警，待复核 | `9372ebe76b62` | [查看报告](https://www.virustotal.com/gui/file/9372ebe76b626e32c583bf37da0d068b58dfc6737cf5f96bf120d60cbcd45e7c/detection) |
+
+扫描只覆盖上述 DLL，未覆盖 Lua 脚本、UE4SS 或整个 ZIP。部分引擎不支持该文件类型。单次扫描无法保证文件安全，出现告警也不足以确认感染。
+
+核对本地文件时，在解压后的 Mod 目录中运行 `Get-FileHash .\dlls\main.dll -Algorithm SHA256`，将完整结果与对应报告中的 SHA-256 比较。
 
 ## 安装与更新
 

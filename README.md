@@ -5,9 +5,26 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 **[浏览并下载 Mod](仓库清单.md)**　·　[下载管理器](https://github.com/nvbinbin/Masada-Mod-Manager/releases/latest)　·　[全部版本](https://github.com/nvbinbin/Masada-Mods/releases)　·　[投稿指南](CONTRIBUTING.md)
 
 > [!WARNING]
-> **建议暂不启用蓝图商人、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。蓝图商人是本次新增告警，65 个给出判定的引擎中有 1 个判为恶意。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
+> **建议暂不启用蓝图商人、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
 >
-> [7 份 DLL 报告](#dll-扫描报告) · [34 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+> [7 份 DLL 报告](#dll-扫描报告) · [29 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+
+## [r13 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r13)
+
+### 小队工业 1.0.4
+
+按 <kbd>F8</kbd> 打开小队工业。订单行的数字显示还要做多少份，包含等待交付的成品。在船台手动暂停、恢复或删除任务，列表会跟着更新。手动删除的份数不会补派，全部完成后订单自动消失。
+
+| 操作 | 效果 |
+| --- | --- |
+| 右键订单，选「暂停」或「恢复」 | 同时控制这一单的派发和已开工任务。 |
+| 点击行尾「取消」或右键选「删除」 | 终止这一单的所有剩余工作。 |
+| 点击「一键清空队列」 | 终止列表里的全部小队订单，包括暂停和已开工的任务。手动排入船台的任务保留。 |
+| 在「舰队生产状态」中双击一行 | 在游戏中选中对应舰船。单击仍可查看详情。 |
+
+游戏暂停时，船台指令等战局恢复后执行。已发出的移物指令仍可能完成，已转移的物品留在船上。船台未确认取消时，检查对应舰船后可点「重试」。
+
+[单独下载小队工业 1.0.4](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r13/MasadaSquad-1.0.4-b27304004.zip) · 其余 11 个包和 CN NVCX 订阅不变。
 
 ## [r12 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r12)
 
@@ -35,7 +52,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **简体中文** | 修订界面、教程和提示的译文，补充舰船与组件说明，统一道具和蓝图名称。三部分可分别安装。 |
 | **舰长立绘** | 替换 8 张舰长全身立绘和 8 张头像。 |
 | **周围仓库** | 在「货舱」→「附近的货物」中搜索附近己方舰船的货物。将物品拖到本船空槽装配，或拖到货舱移动一堆。可按物品或筛选结果一键转入本船。 |
-| **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「飞船」→「小队命令」，在编队旁安排造船、制造、拆解、研究和研读。窗口大小固定，拖动时跟随编队。可查看缺料数量，点击「最大」按当前可造数量下单。 |
+| **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「舰船」→「小队命令」，安排造船、制造、拆解、研究和研读。查看材料缺口，点击「最大」按当前可造数量下单。[管理订单和选船](#小队工业-104) |
 | **自律** | 在舰队页设置自动加油、紧急避险、自动护航和战场撤离。[查看触发条件](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)。 |
 | **该死的空间站** | 选中舰船，在空间站附近右键，点击「巡航进附近空港」。即使点中其他船，也会寻找右键位置 100 km 内最近的空间站并按原版规则停靠。 |
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
@@ -45,7 +62,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 
 ## 文件扫描
 
-2026 年 12 月 15 日，按 r12 包内文件的 SHA-256 核对了 7 个 DLL 和 34 个 Lua 文件。蓝图商人新送检 1 个 DLL 和 3 个 Lua 文件。其许可脚本与「我要进货」的许可脚本完全相同，沿用同一份报告。其余 11 个包沿用 [r11 的逐文件记录](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#文件扫描)。
+2026 年 12 月 15 日，按 r13 包内文件的 SHA-256 核对了 7 个 DLL 和 34 个 Lua 文件。7 个 DLL 和 29 个 Lua 文件与 [r12](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r12/README.md#文件扫描) 相同，沿用下方逐文件报告。
 
 ### DLL 扫描报告
 
@@ -59,16 +76,16 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | 该死的空间站 | 1.0.2 | 1/66 · Cynet，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
 | 舰队任务 | 1.0.1 | 0/66 · 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
 | 我要进货 | 1.0.2 | 1/66 · Cynet，待复核 | `0ef63af7f408` | [查看报告](https://www.virustotal.com/gui/file/0ef63af7f40878378e134dc53012f9d8a96de7af77b5b7e22fe0bf1e1db2d805/detection) |
-| 小队工业 | 1.0.3 | 0/66 · 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
+| 小队工业 | 1.0.4 | 0/66 · 未见告警 | `dbdc8f2dd653` | [查看报告](https://www.virustotal.com/gui/file/dbdc8f2dd653b93106c279b3e9a033167c06dfaf160ab5341ce148c907ad2e2c/detection) |
 
 蓝图商人 DLL 在独立目录重建后与送检样本逐字节一致。本机 Microsoft Defender 对该 ZIP 和解压副本的扫描未发现威胁。以上结果无法排除 Cynet 报告的风险。
 
 ### Lua 扫描报告
 
-8 个 Mod 的 34 个 Lua 文件均未见恶意或可疑判定。未检出不保证安全。各引擎的超时、失败和不支持情况见逐文件报告。
+小队工业 1.0.4 更新了 `main.lua`、`fleet.lua`、`roster.lua`、`scheduler.lua` 和 `ui.lua`。本机 Microsoft Defender 扫描了小队工业 ZIP 和解压后的文件，未发现威胁。此处未列这 5 个新脚本的 VirusTotal 报告。其余 29 个脚本的原有报告均未见恶意或可疑判定。未检出不保证安全。
 
 <details>
-<summary>展开查看 34 个 Lua 文件的报告</summary>
+<summary>展开查看 29 个 Lua 文件的报告</summary>
 
 | Mod | 脚本数 | 点击文件名查看 VirusTotal 报告 |
 | --- | --- | --- |
@@ -78,7 +95,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | 该死的空间站 1.0.2 | 1 | [main.lua](https://www.virustotal.com/gui/file/3732a069a589fb3ad7a1a1fa5704d08fc532ded7503eaebcdcbd90aec307b881/detection) |
 | 舰队任务 1.0.1 | 4 | [main.lua](https://www.virustotal.com/gui/file/a61ac246bb2f74bed1e1311be3ba0e9ed14deaee8b71bfa5f2fdcdfa9b6d1f95/detection) · [fleet.lua](https://www.virustotal.com/gui/file/4261750d6761c7b4e9fbfa5e8926e716d696208c784438f4b209e3aaf56ce633/detection) · [missions.lua](https://www.virustotal.com/gui/file/4e588c66173734aa5e97d542982356f92b51a1039ff0f5e79cde7a26455c79b9/detection) · [ui.lua](https://www.virustotal.com/gui/file/0587057b773ea47bfb7ee31ded5386bd681f2465ddd5342499ede0c487e6a6ba/detection) |
 | 我要进货 1.0.2 | 3 | [main.lua](https://www.virustotal.com/gui/file/2e7a3011882d17574215e26de8c7de59cc7007d57238b58d29a03eb1e245aeba/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [ui.lua](https://www.virustotal.com/gui/file/6cc1280daeab2a1d062982c2e6132c264379813b54bc747dc5d7cda6131cfc35/detection) |
-| 小队工业 1.0.3 | 8 | [main.lua](https://www.virustotal.com/gui/file/c374a02c20e17f586cea83cc697fdfa625a422c6474578bae960cc0a752591d2/detection) · [catalog.lua](https://www.virustotal.com/gui/file/50ee65bdac9835d57dc14e8969665ee4d3408f43d0e599239e744e8c06252c3e/detection) · [fleet.lua](https://www.virustotal.com/gui/file/f837a25825cc3b3ea92fb7f5d0293c9c01074edea44e5a2ea9b1ebd505b6b4f7/detection) · [industry.lua](https://www.virustotal.com/gui/file/a294c947bec7072c9449d48dcf2a05ea6a097e7462f5a78b7ce961fd7cfe0094/detection) · [roster.lua](https://www.virustotal.com/gui/file/d36e38cada5177edac51ac54c0f154ade6119bed755b4e176870e6525769092a/detection) · [scheduler.lua](https://www.virustotal.com/gui/file/f69338dcf0739b9d7148a0a1f4de31ad0a950d5aa5ecb3d76fd663894509025b/detection) · [transfer.lua](https://www.virustotal.com/gui/file/4dfce2c12cbd6b1184b57a28774ded73b209cf2bd49ada3839537e9020eb3f2f/detection) · [ui.lua](https://www.virustotal.com/gui/file/2ec96f78bade657b7c95c3336b817988618fc52415886f50c7a68fa0f4f83954/detection) |
+| 小队工业 1.0.4 | 3 / 8 | [catalog.lua](https://www.virustotal.com/gui/file/50ee65bdac9835d57dc14e8969665ee4d3408f43d0e599239e744e8c06252c3e/detection) · [industry.lua](https://www.virustotal.com/gui/file/a294c947bec7072c9449d48dcf2a05ea6a097e7462f5a78b7ce961fd7cfe0094/detection) · [transfer.lua](https://www.virustotal.com/gui/file/4dfce2c12cbd6b1184b57a28774ded73b209cf2bd49ada3839537e9020eb3f2f/detection) |
 | MasadaTempo 0.1.0 | 2 | [main.lua](https://www.virustotal.com/gui/file/325b574917200e5e82adb69bcbbb705f179e4ac9558b143343a18a8733e939fd/detection) · [tempo.lua](https://www.virustotal.com/gui/file/f1234c20ac82f0638e550dda2ee4c37f06389fa731f7253b24b491f31f27dcda/detection) |
 
 </details>

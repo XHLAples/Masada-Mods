@@ -7,7 +7,19 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 > [!WARNING]
 > **建议暂不启用宇宙行商、自律、周围仓库、该死的空间站和我要进货。** 这五款 Mod 的 DLL 各有一条 Cynet 恶意判定，原因尚未确认。首次安装默认停用，已启用的模块可在「我的 Mod」中停用。
 >
-> [7 份 DLL 报告](#dll-扫描报告) · [27 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+> [7 份 DLL 报告](#dll-扫描报告) · [23 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
+
+## [r17 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r17)
+
+### 自律 1.1.1
+
+「舰队 → 飞船 → 自律」里的自动加油每 5 秒现实时间检查一次。剩余燃料**低于 25%** 就寻找补给。以容量 4,500 的战机为例，剩 1,125 时继续原任务，降到 1,124 时就会在下一轮找母舰。
+
+- 燃料耗尽时不等下一轮。空油且货舱有可用燃料电池时，先给原版最多 1.5 游戏秒自行补给。紧急维修优先，其余缺油船按剩余比例从低到高依次出发。
+- 战机和护航艇寻找兼容母舰。能从货船取油的舰船优先找有燃料的己方货船。找不到补给时 5 秒后再找。巡航中不接管，补满后尝试恢复原任务。
+- 重复收到当前指令的回执时继续补给。玩家改令后先让出控制，至少等 5 秒，船回到待命且仍然缺油时再找油。持续跟随、采矿或手动停靠期间不抢回控制。
+
+[下载自律 1.1.1](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r17/MasadaAutonomy-1.1.1-b27304004.zip) · 仅客户端更新。退出游戏，在管理器「在线 Mod」中点「检查 Mod 更新」，单独更新「自律」。升级保留原开关。**DLL 的 Cynet 告警仍待复核，建议暂不启用。** [查看检测记录](#文件扫描)
 
 ## [r16 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r16)
 
@@ -86,7 +98,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **势力界面优化** | 在势力页调整涂装，切换 31 种船型并拖动旋转预览。[查看操作](#势力界面优化-100) |
 | **周围仓库** | 在「货舱」→「附近的货物」中搜索附近己方舰船的货物。将物品拖到本船空槽装配，或拖到货舱移动一堆。可按物品或筛选结果一键转入本船。 |
 | **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「舰船」→「小队命令」，安排造船、制造、拆解、研究和研读。查看材料缺口，点击「最大」按当前可造数量下单。[多船同时生产](#小队工业-105) · [管理订单和选船](#小队工业-104) |
-| **自律** | 在舰队页设置自动加油、紧急避险、自动护航和战场撤离。[查看触发条件](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)。 |
+| **自律** | 在舰队页设置自动加油、紧急避险、自动护航和战场撤离。[自动加油](#自律-111) · [战斗规则](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)。 |
 | **该死的空间站** | 选中舰船，在空间站附近右键，点击「巡航进附近空港」。即使点中其他船，也会寻找右键位置 100 km 内最近的空间站并按原版规则停靠。 |
 | **舰队任务** | 选中舰船，右键目标，在「舰队任务」中选择采集或警戒。编队巡航抵达后，采集任务放飞全部可出航的舰载机，矿机采矿、战机跟随。警戒任务放飞战机并切换为主动接敌。 |
 | **我要进货** | 空间站市场显示自然补货倒计时。点「立即进货」，花 1 点和 1 万信用点，5 游戏秒后到货。每站共享 4 点，每 5 游戏分钟恢复 1 点。支持单机，联机需服务端与所有玩家启用同版。 |
@@ -94,6 +106,8 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
 ## 文件扫描
+
+r17 仅更新自律的 `controller.lua`、`main.lua`、`route.lua` 和 `ui.lua`。2026 年 12 月 16 日，本机 Microsoft Defender 扫描了自律 ZIP 及解压文件，未发现威胁。4 个新脚本未另行送检 VirusTotal。DLL 沿用 1.1.0，原有的 Cynet 告警仍待复核。其余 12 个 ZIP 和 CN NVCX 订阅与 r16 一致。
 
 r16 仅更新小队工业的 `industry.lua`、`scheduler.lua`、`transfer.lua` 和 `ui.lua`。2026 年 12 月 16 日，本机 Microsoft Defender 扫描了小队工业 ZIP 和解压文件，未发现威胁。这 4 个脚本未另行送检 VirusTotal。DLL、其余 12 个 ZIP 和 CN NVCX 订阅与 r15 一致。
 
@@ -108,7 +122,7 @@ r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 �
 | Mod | 版本 | 恶意判定 | SHA-256 前 12 位 | VirusTotal |
 | --- | --- | --- | --- | --- |
 | 宇宙行商 | 1.1.0 | 1/66 · Cynet，待复核 | `7cfc2972a243` | [查看报告](https://www.virustotal.com/gui/file/7cfc2972a24384cb8c02d5c52b2b2a25d329a3f2289774f3d5b41daac47ce28e/detection) |
-| 自律 | 1.1.0 | 1/66 · Cynet，待复核 | `b195c7b57969` | [查看报告](https://www.virustotal.com/gui/file/b195c7b5796954542d0f4e5fdcc6b09de084571ce38b623f6b4eacd42fe8401f/detection) |
+| 自律 | 1.1.1 | 1/66 · Cynet，待复核 | `b195c7b57969` | [查看报告](https://www.virustotal.com/gui/file/b195c7b5796954542d0f4e5fdcc6b09de084571ce38b623f6b4eacd42fe8401f/detection) |
 | 周围仓库 | 1.1.2 | 1/65 · Cynet，待复核 | `29904b8889ec` | [查看报告](https://www.virustotal.com/gui/file/29904b8889ec1c4af35e8cd4dabb55701ec2f85986094d80d8524c9869902eb0/detection) |
 | 该死的空间站 | 1.0.2 | 1/66 · Cynet，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
 | 舰队任务 | 1.0.1 | 0/66 · 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
@@ -119,15 +133,15 @@ r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 �
 
 ### Lua 扫描报告
 
-下表只列出 SHA-256 与原报告一致的 27 个脚本。小队工业 1.0.5 仅有 `catalog.lua` 与此前的报告匹配。[旧版扫描记录](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r15/README.md#lua-扫描报告)保留在 r15。未检出不保证安全。
+下表只列出 SHA-256 与原报告一致的 23 个脚本。自律 1.1.1 仅有 `fleet.lua`、`hangars.lua` 与此前的报告匹配，小队工业 1.0.5 仅有 `catalog.lua` 匹配。[旧版扫描记录](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r16/README.md#lua-扫描报告)保留在 r16。未检出不保证安全。
 
 <details>
-<summary>展开查看 27 个 Lua 文件的报告</summary>
+<summary>展开查看 23 个 Lua 文件的报告</summary>
 
 | Mod | 脚本数 | 点击文件名查看 VirusTotal 报告 |
 | --- | --- | --- |
 | 宇宙行商 1.1.0 | 4 | [main.lua](https://www.virustotal.com/gui/file/72fdc780d41d47a429639718547336ead0eed1d12fbb7087f2b2c8aadab715b4/detection) · [hud.lua](https://www.virustotal.com/gui/file/1ae4e3f83ec347456ab169e89973a2ec2bbb9efc81b98163a2d03fbb349547e7/detection) · [licenses.lua](https://www.virustotal.com/gui/file/327e985109bcf924163ebac9acbf64fb0a71c18b3b9a1892e5489267b32afba3/detection) · [shop.lua](https://www.virustotal.com/gui/file/d182d4f0c3a9384e3eb7f38a19c4dd104699ad32c0811f6ba08bc8fc2ade608a/detection) |
-| 自律 1.1.0 | 6 | [main.lua](https://www.virustotal.com/gui/file/2c292d2edf7e1a363d9cc96bc2d5ce28cee5e568353111fbe2c99572f46c0fc7/detection) · [controller.lua](https://www.virustotal.com/gui/file/2c8536d35cd6613a74c862fb6bd967f0bf0b823e37a50bda5dc0b2ac7df8099e/detection) · [fleet.lua](https://www.virustotal.com/gui/file/6420b3907dd5aea29f1ba2c5052b8a69845d2f84a6189b8d34747a2055b6afbd/detection) · [hangars.lua](https://www.virustotal.com/gui/file/15286818e6783a1e88cb5be60a2748281f6b084d5c487ffaf18b133b0479edd7/detection) · [route.lua](https://www.virustotal.com/gui/file/1bf051b7b2c1ef26736ec973bcfbd1fb7939ff70f22b371510f5317c4f174a29/detection) · [ui.lua](https://www.virustotal.com/gui/file/5cdb3b3bbaca67cec2ee76cbb1bc2a955d2fb68b2c644f7e8df47a92c7b4f119/detection) |
+| 自律 1.1.1 | 2 / 6 | [fleet.lua](https://www.virustotal.com/gui/file/6420b3907dd5aea29f1ba2c5052b8a69845d2f84a6189b8d34747a2055b6afbd/detection) · [hangars.lua](https://www.virustotal.com/gui/file/15286818e6783a1e88cb5be60a2748281f6b084d5c487ffaf18b133b0479edd7/detection) |
 | 周围仓库 1.1.2 | 6 | [main.lua](https://www.virustotal.com/gui/file/41c0eb6dc4832bb80176203edbcf175f900b6cc59878e9f78d91d9fa3be4090a/detection) · [actions.lua](https://www.virustotal.com/gui/file/a85db558ad3041d0839aedffb5abe7c0c3ba4a39f40ef4fa12ed0baf1afc0571/detection) · [catalog.lua](https://www.virustotal.com/gui/file/d1a6307412b62069a00ff9acb4408c35d343d2ec2d4f8c200b7bee6f2cd58b5c/detection) · [drag.lua](https://www.virustotal.com/gui/file/aa745526005dff54b0d3d70aae13f8c7e0cf794f801aaa904bbc2c67474bf2d6/detection) · [model.lua](https://www.virustotal.com/gui/file/530bc25861f5d0a32f49a92adefa4b38b09c239a6b367e5b8921d0764a656d4f/detection) · [ui.lua](https://www.virustotal.com/gui/file/224ecc815b951f68c012344ada1fb51a0c4c9652f8e4e835801f9cd525a25849/detection) |
 | 该死的空间站 1.0.2 | 1 | [main.lua](https://www.virustotal.com/gui/file/3732a069a589fb3ad7a1a1fa5704d08fc532ded7503eaebcdcbd90aec307b881/detection) |
 | 舰队任务 1.0.1 | 4 | [main.lua](https://www.virustotal.com/gui/file/a61ac246bb2f74bed1e1311be3ba0e9ed14deaee8b71bfa5f2fdcdfa9b6d1f95/detection) · [fleet.lua](https://www.virustotal.com/gui/file/4261750d6761c7b4e9fbfa5e8926e716d696208c784438f4b209e3aaf56ce633/detection) · [missions.lua](https://www.virustotal.com/gui/file/4e588c66173734aa5e97d542982356f92b51a1039ff0f5e79cde7a26455c79b9/detection) · [ui.lua](https://www.virustotal.com/gui/file/0587057b773ea47bfb7ee31ded5386bd681f2465ddd5342499ede0c487e6a6ba/detection) |

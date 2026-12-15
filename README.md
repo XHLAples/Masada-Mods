@@ -9,6 +9,20 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 >
 > [7 份 DLL 报告](#dll-扫描报告) · [29 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
 
+## [r15 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r15)
+
+### 势力界面优化 1.0.0
+
+打开「舰队 → 势力」，右下角默认显示 Hijin 的俯视图。调整船体颜色或图案，预览会跟着变化。保存主题前就能看清侧面和底部的涂装。
+
+- 在「预览」下拉框里切换 31 种原版船型，换船时保留角度。
+- 在模型上按住鼠标左键拖动旋转，松开停在当前角度。点「俯视」回到正上方。
+- 只预览船体，单舰装配、炮塔和飞行尾迹不显示。选择船型不会切换当前操控的舰船。
+
+退出游戏，在管理器的「在线 Mod」中点「检查 Mod 更新」。在「UE4SS 模块」下找到「势力界面优化」，先点「安装」，再点「启用」。首次安装默认停用。
+
+[单独下载势力界面优化 1.0.0](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r15/MasadaFactionPreview-1.0.0-b27304004.zip) · 纯 Lua，仅需客户端安装。其余 12 个包和 CN NVCX 订阅保持不变。
+
 ## [r14 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r14)
 
 ### 宇宙行商 1.1.0
@@ -57,6 +71,7 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | --- | --- |
 | **简体中文** | 修订界面、教程和提示的译文，补充舰船与组件说明，统一道具和蓝图名称。三部分可分别安装。 |
 | **舰长立绘** | 替换 8 张舰长全身立绘和 8 张头像。 |
+| **势力界面优化** | 在势力页调整涂装，切换 31 种船型并拖动旋转预览。[查看操作](#势力界面优化-100) |
 | **周围仓库** | 在「货舱」→「附近的货物」中搜索附近己方舰船的货物。将物品拖到本船空槽装配，或拖到货舱移动一堆。可按物品或筛选结果一键转入本船。 |
 | **小队工业** | 按 <kbd>F8</kbd> 或点击「舰队」→「舰船」→「小队命令」，安排造船、制造、拆解、研究和研读。查看材料缺口，点击「最大」按当前可造数量下单。[管理订单和选船](#小队工业-104) |
 | **自律** | 在舰队页设置自动加油、紧急避险、自动护航和战场撤离。[查看触发条件](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r11/README.md#r11-更新)。 |
@@ -67,6 +82,8 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 | **联机画面** | 改善多倍速联机时的画面流畅度。游戏倍速由服务器决定。 |
 
 ## 文件扫描
+
+r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 年 12 月 15 日，本机 Microsoft Defender 扫描了 ZIP 和解压后的 6 个脚本，未发现威胁。这 6 个脚本未另行送检 VirusTotal。其他 12 个 ZIP 的 SHA-256 与 r14 相同，沿用下方记录。
 
 2026 年 12 月 15 日，按 r14 包内文件的 SHA-256 核对了 7 个 DLL 和 34 个 Lua 文件。宇宙行商新送检 1 个 DLL 和 3 个 Lua 脚本。其余 6 个 DLL 和 31 个 Lua 脚本与 [r13](https://github.com/nvbinbin/Masada-Mods/blob/mods-27304004-r13/README.md#文件扫描) 相同，沿用其中已有的报告。
 
@@ -190,6 +207,10 @@ Mod 检测结果只涵盖列出的 DLL 和 Lua 文件，不含整个 ZIP 或 PAK
 3. 在 `Binaries\Win64\ue4ss` 下新建 `Mods` 文件夹，在其中创建空文件 `mods.txt`。已有该文件时保留原内容。
 
 官方 ZIP 的 SHA-256 为 `251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45`。
+
+**势力界面优化**
+
+将 ZIP 内的 `MasadaFactionPreview` 文件夹完整复制到 `Binaries\Win64\ue4ss\Mods`。确认来源可信后，在 `MasadaFactionPreview` 下创建空文件 `enabled.txt`，与 `Scripts` 文件夹同级。仅在客户端安装。
 
 **周围仓库、小队工业、自律、该死的空间站、舰队任务、我要进货和宇宙行商**
 

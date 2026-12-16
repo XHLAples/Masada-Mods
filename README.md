@@ -9,6 +9,16 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 >
 > [7 份 DLL 报告](#dll-扫描报告) · [23 个 Lua 文件的报告](#lua-扫描报告) · [管理器菜单与 UE4SS](#管理器菜单与-ue4ss)
 
+## [r20 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r20)
+
+### 周围仓库 1.1.3
+
+同时安装「舰船装配」1.1.0 时，点装配窗右栏的「周围仓库」，从物品行拖到右侧货舱的指定格，或拖到中间匹配的空槽。收起货舱后不能向隐藏的货格投放。未安装「舰船装配」时，仍可从「货舱」→「附近的货物」使用原界面。
+
+管理器可单独更新「周围仓库」。此次仅更新 Lua，沿用 1.1.2 的 DLL。该文件有一条 Cynet 告警，建议暂不启用。[查看文件扫描记录](#文件扫描)
+
+[单独下载周围仓库 1.1.3](https://github.com/nvbinbin/Masada-Mods/releases/download/mods-27304004-r20/MasadaCargo-1.1.3-b27304004.zip)
+
 ## [r19 更新](https://github.com/nvbinbin/Masada-Mods/releases/tag/mods-27304004-r19)
 
 ### 舰船装配 1.1.0
@@ -139,6 +149,8 @@ Windows 版 **Masada Playtest** 的 Mod 下载与投稿仓库。当前适配 Ste
 
 r19 新增「舰船装配」，仅包含 3 个 Lua 脚本，无 DLL。本机 Microsoft Defender 扫描本次 ZIP 和解压文件时未发现威胁。未向 VirusTotal 提交新文件。
 
+r20 更新「周围仓库」的 Lua 脚本，DLL 与 1.1.2 完全相同。下方 1.1.2 的脚本记录仅对应旧版。本机 Microsoft Defender 扫描本次 ZIP 和解压文件时未发现威胁。未向 VirusTotal 提交新文件。
+
 r18 新增「舰船提示汉化」，包含 4 个 Lua 脚本，无 DLL。2026 年 12 月 16 日，本机 Microsoft Defender 扫描了 ZIP 和解压后的 4 个脚本，未发现威胁。本次未另行送检 VirusTotal。其余 13 个 ZIP 与 r17 相同。
 
 r17 仅更新自律的 `controller.lua`、`main.lua`、`route.lua` 和 `ui.lua`。2026 年 12 月 16 日，本机 Microsoft Defender 扫描了自律 ZIP 及解压文件，未发现威胁。4 个新脚本未另行送检 VirusTotal。DLL 沿用 1.1.0，原有的 Cynet 告警仍待复核。其余 12 个 ZIP 和 CN NVCX 订阅与 r16 一致。
@@ -157,7 +169,7 @@ r15 新增的「势力界面优化」包含 6 个 Lua 脚本，无 DLL。2026 �
 | --- | --- | --- | --- | --- |
 | 宇宙行商 | 1.1.0 | 1/66 · Cynet，待复核 | `7cfc2972a243` | [查看报告](https://www.virustotal.com/gui/file/7cfc2972a24384cb8c02d5c52b2b2a25d329a3f2289774f3d5b41daac47ce28e/detection) |
 | 自律 | 1.1.1 | 1/66 · Cynet，待复核 | `b195c7b57969` | [查看报告](https://www.virustotal.com/gui/file/b195c7b5796954542d0f4e5fdcc6b09de084571ce38b623f6b4eacd42fe8401f/detection) |
-| 周围仓库 | 1.1.2 | 1/65 · Cynet，待复核 | `29904b8889ec` | [查看报告](https://www.virustotal.com/gui/file/29904b8889ec1c4af35e8cd4dabb55701ec2f85986094d80d8524c9869902eb0/detection) |
+| 周围仓库 | 1.1.3 | 1/65 · Cynet，待复核 | `29904b8889ec` | [查看报告](https://www.virustotal.com/gui/file/29904b8889ec1c4af35e8cd4dabb55701ec2f85986094d80d8524c9869902eb0/detection) |
 | 该死的空间站 | 1.0.2 | 1/66 · Cynet，待复核 | `61c6aa1afacf` | [查看报告](https://www.virustotal.com/gui/file/61c6aa1afacfdeb6e34ddf304792929c5b04ffce126e81dbfeb060429a812118/detection) |
 | 舰队任务 | 1.0.1 | 0/66 · 未见告警 | `90e72e142f41` | [查看报告](https://www.virustotal.com/gui/file/90e72e142f410812351adff0caa1a03d6226d37e80fe7b8836ef4658e7ccfcce/detection) |
 | 我要进货 | 1.0.2 | 1/66 · Cynet，待复核 | `0ef63af7f408` | [查看报告](https://www.virustotal.com/gui/file/0ef63af7f40878378e134dc53012f9d8a96de7af77b5b7e22fe0bf1e1db2d805/detection) |
